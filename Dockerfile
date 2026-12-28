@@ -19,4 +19,5 @@ WORKDIR /workspace
 ENV PORT=10000
 EXPOSE 10000
 
-CMD ["sh", "-c", "supergateway --stdio 'desktop-commander' --port ${PORT}"]
+# Start supergateway in Streamable HTTP-modus op het root-pad (/)
+CMD ["sh", "-c", "supergateway --stdio 'desktop-commander' --outputTransport streamableHttp --streamableHttpPath / --port ${PORT}"]
